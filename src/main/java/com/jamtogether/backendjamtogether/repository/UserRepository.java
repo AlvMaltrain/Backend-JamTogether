@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import com.jamtogether.backendjamtogether.model.User;
 
-@Repository //Le dice a Spring que esto es una pieza bean de repositorio
+@Repository 
 public interface UserRepository extends JpaRepository<User, Long>{
     //Metodo para buscar un usuario por su email
     Optional<User> findByEmail(String email);

@@ -1,6 +1,5 @@
 package com.jamtogether.backendjamtogether.config;
 
-// ¡Asegúrate de importar tu filtro!
 import java.util.Arrays;
 import java.util.List;
 
@@ -109,14 +108,13 @@ public class SecurityConfig {
                 .anyRequest().authenticated() //POST/PUT/DELETE privados
                 )
             
-            .authenticationProvider(authenticationProvider()) // Le decimos que use nuestro "enchufe"
+            .authenticationProvider(authenticationProvider()) // Usa el "enchufe"
 
             .sessionManagement(session -> 
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS) // API sin estado
             )
             
-            // --- LE DECIMOS QUE USE EL "GUARDIA" JWT! ---
-            // Le pedimos que ponga nuestro filtro (jwtAuthFilter)
+            // Pone el filtro (jwtAuthFilter)
             // ANTES del filtro de usuario y contraseña (UsernamePasswordAuthenticationFilter)
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 

@@ -1,6 +1,6 @@
 package com.jamtogether.backendjamtogether.dto;
 
-import java.util.Set; // Importa tu entidad Profile
+import java.util.Set; 
 import java.util.stream.Collectors;
 
 import com.jamtogether.backendjamtogether.model.Profile;
@@ -8,8 +8,8 @@ import com.jamtogether.backendjamtogether.model.Profile;
 public class ProfileResponseDto {
 
     private Long id;
-    private Long userId; // Solo el ID del usuario
-    private String userEmail; // Solo el email
+    private Long userId; 
+    private String userEmail; 
     private String nombrePublico;
     private String bio;
     private String ubicacion;
@@ -57,7 +57,7 @@ public class ProfileResponseDto {
 
         dto.setImageUrl(profile.getImageUrl());
 
-        // Ponemos solo los datos seguros del usuario
+        // solo los datos seguros del usuario
         if (profile.getUser() != null) {
             dto.setUserId(profile.getUser().getId());
             dto.setUserEmail(profile.getUser().getEmail());
@@ -67,7 +67,7 @@ public class ProfileResponseDto {
         dto.setInstruments(profile.getInstruments().stream().map(instrument -> {
             InstrumentDto instDto = new InstrumentDto();
             instDto.setId(instrument.getId());
-            instDto.setNombreInstrumento(instrument.getnombreInstrumento()); // nombre de la variable instrumento
+            instDto.setNombreInstrumento(instrument.getnombreInstrumento()); 
             return instDto;
         }).collect(Collectors.toSet()));
 
@@ -75,7 +75,7 @@ public class ProfileResponseDto {
         dto.setGenres(profile.getGenres().stream().map(genre -> {
             GenreDto genreDto = new GenreDto();
             genreDto.setId(genre.getId());
-            genreDto.setNombreGenero(genre.getNombreGenero()); // nombre de la variable genre
+            genreDto.setNombreGenero(genre.getNombreGenero()); 
             return genreDto;
         }).collect(Collectors.toSet()));
 

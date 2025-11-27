@@ -23,10 +23,10 @@ import jakarta.servlet.http.HttpServletResponse;
 public class JwtAuthFilter extends OncePerRequestFilter { //  Se ejecuta UNA vez por petición
 
     @Autowired
-    private JwtService jwtService; // El servicio que sabe leer tokens
+    private JwtService jwtService; // El servicio que lee tokens
 
     @Autowired
-    private UserDetailsService userDetailsService; // El "asistente" que sabe buscar usuarios
+    private UserDetailsService userDetailsService; // El asistente que sabe buscar usuarios
 
     @Override
     protected void doFilterInternal(
@@ -52,7 +52,7 @@ public class JwtAuthFilter extends OncePerRequestFilter { //  Se ejecuta UNA vez
             //  Usamos el JwtService para extraer el email del token
             userEmail = jwtService.extractUsername(jwt);
         } catch (Exception e) {
-            // Si el token está malformado o expirado, simplemente no hacemos nada y pasamos
+            // Si el token está malformado o expirado, pasamos
             filterChain.doFilter(request, response);
             return;
         }
@@ -66,18 +66,18 @@ public class JwtAuthFilter extends OncePerRequestFilter { //  Se ejecuta UNA vez
             // Verificamos si el token es válido (compara el token con los detalles del usuario)
             if (jwtService.isTokenValid(jwt, userDetails)) {
                 
-                // El token es válido. Creamos una "sesión" de autenticación
+                // El token es válido. Se crea una "sesión" de autenticación
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                         userDetails,
-                        null, // No necesitamos credenciales (password) aquí
-                        userDetails.getAuthorities() // Usamos los roles (ej: "USER")
+                        null, // No necesitamos password aqui
+                        userDetails.getAuthorities() // Se usan los roles del usuario
                 );
                 
                 authToken.setDetails(
                         new WebAuthenticationDetailsSource().buildDetails(request)
                 );
                 
-                // 11. Guardamos la autenticación en el "Contexto de Seguridad"
+                //  Guardamos la autenticación en el "Contexto de Seguridad"
                 // Spring Security ahora sabe que este usuario está autenticado
                 SecurityContextHolder.getContext().setAuthentication(authToken);
             }

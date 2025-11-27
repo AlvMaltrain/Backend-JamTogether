@@ -28,7 +28,6 @@ public class AuthController {
         this.authService = authService;
         this.jwtService = jwtService;
     }
-    // --- Fin de la Inyección ---
 
 
     @PostMapping("/register")

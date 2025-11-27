@@ -34,18 +34,18 @@ public class AuthService {
 
     public User loginUser(String email, String password) throws AuthenticationException {
         
-        // 1. Buscamos al usuario manualmente
+        //  Buscamos al usuario manualmente
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new AuthenticationException("Error: Email o contraseña incorrectos.") {});
 
-        // 2. Comparamos la contraseña manualmente
+        // Comparamos la contraseña manualmente
         //    (la "papilla" del login vs la "papilla" de la BD)
         if (!passwordEncoder.matches(password, user.getPasswordHash())) {
             // Si no coinciden, lanzamos el mismo error
             throw new AuthenticationException("Error: Email o contraseña incorrectos.") {};
         }
 
-        // 3. Si todo está bien, devolvemos el usuario
+        // devolvemos el usuario
         return user;
     }
 }

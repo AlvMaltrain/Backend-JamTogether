@@ -36,7 +36,7 @@ public class BandService {
         this.instrumentRepository = instrumentRepository;
     }
 
-    // El método auxiliar que creamos en ProfileService
+    // método auxiliar de ProfileService
     private String getCurrentUserEmail() {
         
         return (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName();
@@ -94,7 +94,7 @@ public class BandService {
         .orElseThrow(() -> new RuntimeException("Banda no encontrada con ID: " + id));
     }
 
-    //Actualiza una banda existente, verificando que el usuario logeado sea el creador.
+    //Actualiza una banda existente verificando que el usuario logeado sea el creador.
     @Transactional
     public Band updateBand(Long bandId, BandRequestDto bandDto){
 

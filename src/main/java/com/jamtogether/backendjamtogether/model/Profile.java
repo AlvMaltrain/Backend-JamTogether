@@ -1,6 +1,6 @@
 package com.jamtogether.backendjamtogether.model;
 
-import java.util.HashSet; //Anotaciones JPA
+import java.util.HashSet; 
 import java.util.Set;
 
 import jakarta.persistence.Column;

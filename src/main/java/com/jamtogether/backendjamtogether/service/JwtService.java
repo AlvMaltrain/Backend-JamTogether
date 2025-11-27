@@ -18,7 +18,7 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JwtService {
 
-    // Una "llave secreta" muy larga para firmar los tokens.
+    // Llave para firmar los tokens.
     // Generamos una aleatoria 
     private static final String SECRET_KEY = "tu-clave-secreta-debe-ser-muy-larga-y-segura-para-firmar-tokens-jwt-aqui-vamos";
 

@@ -10,15 +10,15 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 
-@Entity //  Le dice a Spring que esta clase es una Entidad (mapeada a una tabla)
-@Table(name = "users") //  Le damos el nombre exacto a la tabla en MySql
+@Entity 
+@Table(name = "users") 
 
 public class User {
     @Id // Lllave primaria
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto incremento
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 100) //Define restricciones de la columna
+    @Column(nullable = false, unique = true, length = 100) //restricciones de la columna
     private String email;
 
     @Column(nullable = false)

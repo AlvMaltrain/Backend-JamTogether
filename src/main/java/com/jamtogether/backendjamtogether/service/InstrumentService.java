@@ -23,7 +23,7 @@ public class InstrumentService {
      * @return Una lista de todas las entidades Instrument.
      */
     public List<Instrument> getAllInstruments() {
-        // Llamamos al método "findAll" 
+       
         return instrumentRepository.findAll();
     }
 }

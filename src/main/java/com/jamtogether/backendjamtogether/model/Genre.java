@@ -27,7 +27,6 @@ public class Genre {
         this.nombreGenero = nombreGenero;
     }
 
-    // --- GETTER Y SETTER QUE FALTABAN ---
     public Long getId() {
         return id;
     }

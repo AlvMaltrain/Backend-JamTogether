@@ -16,7 +16,7 @@ public class BandResponseDto {
 
     private String imageUrl;
 
-    // Usamos los DTOs anidados
+    // DTOs anidados
     private Set<GenreDto> genres;
     private Set<InstrumentDto> seekingInstruments; 
 
